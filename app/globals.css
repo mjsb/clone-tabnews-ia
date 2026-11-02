@@ -1,0 +1,80 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Georgia, "Times New Roman", serif;
+  background: #f7f5f2;
+  color: #1a1a1a;
+}
+
+.loading {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  background: #f7f5f2;
+  font-size: clamp(1.4rem, 4vw, 2.2rem);
+  letter-spacing: 0.06em;
+  z-index: 10;
+  transition: opacity 0.7s ease;
+}
+
+.loading.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading-message {
+  animation: blink 2.4s ease-in-out infinite;
+}
+
+.loading-percent {
+  font-variant-numeric: tabular-nums;
+  min-width: 4ch;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+ul {
+  list-style: none;
+  text-align: center;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+ul.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+li {
+  cursor: pointer;
+  transition: font-size 0.15s ease;
+}
+
+li:hover {
+  font-size: 2.3em;
+}
