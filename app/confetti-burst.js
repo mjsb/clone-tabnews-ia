@@ -3,9 +3,7 @@
 import { useEffect, useState } from "react";
 
 export default function ConfettiBurst() {
-  const [size, setSize] = useState({ width: 0, height: 0 });
-  const [show, setShow] = useState(false);
-  const [Confetti, setConfetti] = useState(null);
+  const [frame, setFrame] = useState(null);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -16,26 +14,25 @@ export default function ConfettiBurst() {
     let idleId;
     let timeoutId;
 
-    function updateSize() {
-      setSize({
-        width: document.documentElement.clientWidth,
-        height: document.documentElement.clientHeight,
-      });
-    }
-
-    updateSize();
-    window.addEventListener("resize", updateSize);
-
     function start() {
+      if (cancelled) {
+        return;
+      }
+
       import("react-confetti").then((mod) => {
-        if (!cancelled) {
-          setConfetti(() => mod.default);
-          setShow(true);
+        if (cancelled) {
+          return;
         }
+
+        setFrame({
+          Confetti: mod.default,
+          width: document.documentElement.clientWidth,
+          height: document.documentElement.clientHeight,
+        });
       });
     }
 
-    if ("requestIdleCallback" in window) {
+    if (typeof window.requestIdleCallback === "function") {
       idleId = window.requestIdleCallback(start, { timeout: 1500 });
     } else {
       timeoutId = window.setTimeout(start, 200);
@@ -43,7 +40,6 @@ export default function ConfettiBurst() {
 
     return () => {
       cancelled = true;
-      window.removeEventListener("resize", updateSize);
 
       if (idleId !== undefined) {
         window.cancelIdleCallback(idleId);
@@ -55,20 +51,22 @@ export default function ConfettiBurst() {
     };
   }, []);
 
-  if (!show || !Confetti || size.width === 0) {
+  if (!frame) {
     return null;
   }
+
+  const { Confetti, width, height } = frame;
 
   return (
     <div className="confetti-layer" aria-hidden="true">
       <Confetti
-        width={size.width}
-        height={size.height}
+        width={width}
+        height={height}
         recycle={false}
         numberOfPieces={140}
         gravity={0.28}
         style={{ position: "absolute", inset: 0 }}
-        onConfettiComplete={() => setShow(false)}
+        onConfettiComplete={() => setFrame(null)}
       />
     </div>
   );

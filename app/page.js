@@ -1,5 +1,6 @@
 import { Suspense } from "react";
-import ConfettiBurst from "./confetti-burst";
+import { preconnect, prefetchDNS } from "react-dom";
+import ConfettiBurstLazy from "./confetti-burst-lazy";
 
 async function getTotalContents() {
   try {
@@ -39,9 +40,12 @@ async function TotalContents() {
 }
 
 export default function Home() {
+  prefetchDNS("https://www.tabnews.com.br");
+  preconnect("https://www.tabnews.com.br");
+
   return (
     <main className="construction">
-      <ConfettiBurst />
+      <ConfettiBurstLazy />
 
       <div className="construction-glow" aria-hidden="true" />
 
