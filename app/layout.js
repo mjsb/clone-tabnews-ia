@@ -15,7 +15,7 @@ const sourceSans = Source_Sans_3({
 });
 
 export const metadata = {
-  title: "TabNews — Em construção",
+  title: "TabNews — Quebrado de propósito",
   description:
     "Estamos neste exato momento reconstruindo o TabNews, um lugar na internet para quem trabalha com tecnologia.",
 };
