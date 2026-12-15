@@ -1,5 +1,8 @@
 import { spawn } from "node:child_process";
 import { setTimeout as delay } from "node:timers/promises";
+import { loadEnvDevelopment } from "./load-env.js";
+
+loadEnvDevelopment();
 
 const PORT = Number(process.env.PORT) || 3000;
 const BASE_URL = `http://127.0.0.1:${PORT}`;
