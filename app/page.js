@@ -52,7 +52,7 @@ export default function Home() {
       <div className="construction-content">
         <p className="construction-brand">TabNews</p>
 
-        <h1 className="construction-title">Quebrado de propósito</h1>
+        <h1 className="construction-title">Em construção</h1>
 
         <p className="construction-message">
           Estamos neste exato momento reconstruindo o TabNews, um lugar na
