@@ -1,11 +1,11 @@
-name: Tests
+name: Vitest
 
 on:
   pull_request:
 
 jobs:
   tests:
-    name: Tests
+    name: Vitest
     runs-on: ubuntu-latest
 
     steps:
